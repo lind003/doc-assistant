@@ -1,0 +1,16 @@
+﻿fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+langchain
+langchain-core
+langchain-community
+langchain-openai
+langgraph
+chromadb
+sentence-transformers
+rank_bm25
+flagembedding
+pymupdf
+paddlepaddle
+paddleocr

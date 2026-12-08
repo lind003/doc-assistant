@@ -1,0 +1,75 @@
+python main.py ingest            
+D:\python\Lib\site-packages\fitz\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+正在处理：33a163bbc791c6ebafc2316bd9739739.jpg
+信息: 用提供的模式无法找到文件。
+D:\python\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+Creating model: ('PP-OCRv6_medium_det', None, None)
+Checking connectivity to the model hosters, this may take a while. To bypass this check, set `PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK` to `True`.
+Using official model (PP-OCRv6_medium_det), the model files will be automatically downloaded and saved in `C:\Users\ASUS\.paddlex\official_models\PP-OCRv6_medium_det`.
+<Response [404]>
+Model packages ['PP-OCRv6_medium_det'] were not found on aistudio, will try model source `modelscope`.
+Using official model (PP-OCRv6_medium_det), the model files will be automatically downloaded and saved in `C:\Users\ASUS\.paddlex\official_models\PP-OCRv6_medium_det`.
+2026-12-08 00:00:55,531 | INFO    | modelscope_hub.download | Downloading 6 files from PaddlePaddle/PP-OCRv6_medium_det@master
+Downloading:   0%|                                                         | 0/6 [00:00<?, ?file/s]2026-12-08 00:00:56,621 | WARNING | modelscope_hub.download | Download failed for README.md (NetworkError), retrying in 0s
+Downloading: 100%|█████████████████████████████████████████████████| 6/6 [00:04<00:00,  1.23file/s]
+WARNING: Logging before InitGoogleLogging() is written to STDERR                                   
+I1208 00:01:01.620107 42800 onednn_context.cc:81] oneDNN v3.6.2                                    
+Creating model: ('PP-OCRv6_medium_rec', None, None)
+Using official model (PP-OCRv6_medium_rec), the model files will be automatically downloaded and saved in `C:\Users\ASUS\.paddlex\official_models\PP-OCRv6_medium_rec`.
+<Response [404]>
+Model packages ['PP-OCRv6_medium_rec'] were not found on aistudio, will try model source `modelscope`.
+Using official model (PP-OCRv6_medium_rec), the model files will be automatically downloaded and saved in `C:\Users\ASUS\.paddlex\official_models\PP-OCRv6_medium_rec`.
+2026-12-08 00:01:05,955 | INFO    | modelscope_hub.download | Downloading 5 files from PaddlePaddle/PP-OCRv6_medium_rec@master
+Downloading: 100%|█████████████████████████████████████████████████| 5/5 [00:04<00:00,  1.17file/s]
+Traceback (most recent call last):                                                                 
+  File "E:\AgentEng\doc-assistant\backend\main.py", line 37, in <module>                           
+    cmd_ingest()
+  File "E:\AgentEng\doc-assistant\backend\main.py", line 18, in cmd_ingest
+    docs = load_image(str(f)) if f.suffix.lower() != ".pdf" else load_pdf(str(f))
+           ^^^^^^^^^^^^^^^^^^
+  File "E:\AgentEng\doc-assistant\backend\app\rag\loader.py", line 44, in load_image
+    text = ocr_image(img)
+           ^^^^^^^^^^^^^^
+  File "E:\AgentEng\doc-assistant\backend\app\rag\ocr.py", line 21, in ocr_image
+    results = get_ocr().predict(img)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\paddleocr\_pipelines\ocr.py", line 223, in predict
+    return list(
+           ^^^^^
+  File "D:\python\Lib\site-packages\paddlex\inference\pipelines\_parallel.py", line 161, in predict
+    yield from self._pipeline.predict(
+  File "D:\python\Lib\site-packages\paddlex\inference\pipelines\ocr\pipeline.py", line 366, in predict
+    det_results = list(
+                  ^^^^^
+  File "D:\python\Lib\site-packages\paddlex\inference\models\predictors\base_predictor.py", line 117, in __call__
+    yield from self.apply(input, **kwargs)
+  File "D:\python\Lib\site-packages\paddlex\inference\models\predictors\base_predictor.py", line 140, in apply
+    pred = self.process(batch_data, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\paddlex\inference\models\text_detection\predictor.py", line 145, in process
+    batch_preds = self.runner(x=x)
+                  ^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\paddlex\inference\models\runners\paddle_static\runner.py", line 297, in __call__
+    pred = self.infer(x)
+           ^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\paddlex\inference\models\runners\paddle_static\runner.py", line 265, in __call__
+    self.predictor.run()
+NotImplementedError: (Unimplemented) ConvertPirAttribute2RuntimeAttribute not support [pir::ArrayAttribute<pir::DoubleAttribute>]  (at ..\paddle\fluid\framework\new_executor\instruction\onednn\onednn_instruction.cc:118)
+
+PS E:\AgentEng\doc-assistant\backend> python main.py ask 课程表中有什么课
+D:\python\Lib\site-packages\fitz\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+E:\AgentEng\doc-assistant\backend\app\rag\vectorstore.py:12: LangChainDeprecationWarning: The class `HuggingFaceEmbeddings` was deprecated in LangChain 0.2.2 and will be removed in 1.0. An updated version of the class exists in the `langchain-huggingface package and should be used instead. To use it run `pip install -U `langchain-huggingface` and import as `from `langchain_huggingface import HuggingFaceEmbeddings``.
+  _embeddings = HuggingFaceEmbeddings(
+Loading weights: 100%|█████████████████████████████████████████| 391/391 [00:00<00:00, 9512.00it/s]
+E:\AgentEng\doc-assistant\backend\app\rag\vectorstore.py:21: LangChainDeprecationWarning: The class `Chroma` was deprecated in LangChain 0.2.9 and will be removed in 1.0. An updated version of the class exists in the `langchain-chroma package and should be used instead. To use it run `pip install -U `langchain-chroma` and import as `from `langchain_chroma import Chroma``.
+  return Chroma(
+向量库是空的，请先运行 python main.py ingest
+Exception ignored in: <function ResourceTracker.__del__ at 0x00000275BB2C7600>
+Traceback (most recent call last):
+  File "D:\python\Lib\site-packages\multiprocess\resource_tracker.py", line 80, in __del__
+  File "D:\python\Lib\site-packages\multiprocess\resource_tracker.py", line 89, in _stop
+  File "D:\python\Lib\site-packages\multiprocess\resource_tracker.py", line 102, in _stop_locked
+AttributeError: '_thread.RLock' object has no attribute '_recursion_count'
